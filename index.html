@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Tarfa — Darshan Raval</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=DM+Sans&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: black;
+  color: white;
+  font-family: 'DM Sans';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  width: 450px;
+  padding: 35px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+}
+.header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.cover {
+  width: 85px;
+  height: 85px;
+  border-radius: 16px;
+}
+
+.song-title {
+  font-family: 'Cormorant Garamond';
+  font-size: 30px;
+}
+
+.song-artist {
+  font-size: 14px;
+  color: #d4a96a;
+}
+
+.song-time-total {
+  font-size: 12px;
+  color: rgba(240,232,224,0.3);
+}
+
+.track {
+  height: 9px;
+  background: #222;
+  margin-top: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #c07070, #d4a96a);
+  border-radius: 10px;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 8px;
+  color: rgba(240,232,224,0.3);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.play {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e09090;
+  border: none;
+  color: white;
+  font-size: 22px;
+}
+
+.small {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #222;
+  border: none;
+  color: white;
+  font-size: 14px;
+}
+
+.lyrics-box {
+  height: 240px;
+  overflow: hidden;
+}
+
+.lyrics-inner {
+  transition: 0.5s;
+}
+
+.line {
+  text-align: center;
+  font-family: 'Cormorant Garamond';
+  font-size: 20px;
+  color: rgba(240,232,224,0.3);
+  padding: 10px;
+  line-height: 1.6;
+}
+
+.active {
+  color: #f4c0c0;
+  font-size: 26px;
+}
+
+.near1 {
+  color: rgba(240,232,224,0.5);
+  font-size: 19px;
+}
+
+.near2 {
+  color: rgba(240,232,224,0.2);
+  font-size: 17px;
+}
+
+/* Base fix for all devices */
+body {
+  min-height: 100vh;
+}
+
+/* Tablets + iPads */
+@media (max-width: 1024px) {
+
+  .card {
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+  }
+
+  .lyrics-box {
+    height: 200px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .cover {
+    width: 60px;
+    height: 60px;
+  }
+
+  .song-title {
+    font-size: 20px;
+  }
+
+  .song-artist {
+    font-size: 12px;
+  }
+
+  .track {
+    height: 6px;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .play {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .small {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .lyrics-box {
+    height: 160px;
+  }
+
+  .line {
+    font-size: 15px;
+  }
+
+  .active {
+    font-size: 18px;
+  }
+}
+
+/* Small Phones (iPhone SE, etc.) */
+@media (max-width: 400px) {
+
+  .song-title {
+    font-size: 18px;
+  }
+
+  .play {
+    width: 42px;
+    height: 42px;
+  }
+
+  .small {
+    width: 26px;
+    height: 26px;
+  }
+
+  .lyrics-box {
+    height: 140px;
+  }
+
+  .line {
+    font-size: 14px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<audio id="audio">
+  <source src="Asset/ekTarfa.mp3" type="audio/mpeg">
+</audio>
+
+<div class="header">
+  <img src="Asset/EkTarfa.jpg" class="cover">
+  <div>
+    <div class="song-title">Ek Tarfa</div>
+    <div class="song-artist">Darshan Raval</div>
+    <div class="song-time-total" id="totalTime">--</div>
+  </div>
+</div>
+
+<div class="track" id="track">
+  <div class="fill" id="fill"></div>
+</div>
+
+<div class="time">
+  <span id="now">0:00</span>
+  <span id="tot">0:00</span>
+</div>
+
+<div class="controls">
+  <button class="small" onclick="seek(-10)">⏮</button>
+  <button class="play" id="playBtn" onclick="toggle()">▶</button>
+  <button class="small" onclick="seek(10)">⏭</button>
+</div>
+
+<div class="lyrics-box">
+  <div class="lyrics-inner" id="lyricsInner"></div>
+</div>
+
+</div>
+
+<script>
+let lyrics = [
+{ t: 31.3, s: "Ankhiyon se dariya beh gaya, haaye" },
+{ t: 36.7, s: "Khwaab wo adhura reh gaya" },
+{ t: 43.4, s: "Baarishon ke mausam me hi haaye" },
+{ t: 49.5, s: "Alvida mujhe wo keh gaya" },
+{ t: 54.8, s: "Deewana tha, Deewana hoon, rahunga bhi" },
+{ t: 61.0, s: "Wo hai meri main duniya se kahunga bhi" },
+{ t: 67.4, s: "Mohabbat ho gayi thi donon ko" },
+{ t: 71.1, s: "Ek arsa ho gaya" },
+{ t: 73.7, s: "Mera yeh ishq tha do tarfa" },
+{ t: 77.7, s: "Ab ek tarfa ho gaya" },
+{ t: 80.5, s: "Mohabbat ho gayi thi donon ko" },
+{ t: 83.3, s: "Ek arsa ho gaya" },
+{ t: 86.2, s: "Mera yeh ishq tha do tarfa" },
+{ t: 89.3, s: "Ab ek tarfa ho gaya" },
+{ t: 120.0, s: "Zikr tumhara karta nahi hoon" },
+{ t: 126.1, s: "Chahe ab mehfil mein" },
+{ t: 132.9, s: "Fikr kari naa tu ajj vi ae zinda" },
+{ t: 140.0, s: "Toote hue iss dil mein" },
+{ t: 144.3, s: "Iss duniya ki iss bheed mein" },
+{ t: 147.5, s: "Kahi kho naa jaau main" },
+{ t: 150.1, s: "Darr lagta hai kisi aur ka" },
+{ t: 154.6, s: "Kahi ho naa jaau main" },
+{ t: 157.3, s: "Tu khush hai chahe bahaaron mein" },
+{ t: 162.5, s: "Tu naa tha mere sitaaron mein" },
+{ t: 169.4, s: "Use dekhe huye bhi yaaro" },
+{ t: 172.9, s: "Ek arsa ho gaya" },
+{ t: 177.9, s: "Mera yeh ishq tha do tarfa" },
+{ t: 179.4, s: "Ab ek tarfa ho gaya" },
+{ t: 182.5, s: "Mohabbat ho gayi thi donon ko" },
+{ t: 185.8, s: "Ek arsa ho gaya" },
+{ t: 188.3, s: "Mera yeh ishq tha do tarfa" },
+{ t: 191.8, s: "Ab ek tarfa ho gaya" },
+{ t: 195.4, s: "Aaa... aaa..." }
+];
+
+let audio = document.getElementById("audio");
+let fill = document.getElementById("fill");
+let now = document.getElementById("now");
+let tot = document.getElementById("tot");
+let lyricsInner = document.getElementById("lyricsInner");
+let playBtn = document.getElementById("playBtn");
+
+let current = -1;
+let lineHeight = 52;
+
+lyrics.forEach(l => {
+  let p = document.createElement("div");
+  p.className = "line";
+  p.innerText = l.s;
+  lyricsInner.appendChild(p);
+});
+
+let lines = document.querySelectorAll(".line");
+
+function format(t){
+  let m = Math.floor(t/60);
+  let s = Math.floor(t%60);
+  if(s<10) s="0"+s;
+  return m+":"+s;
+}
+
+function toggle(){
+  if(audio.paused){
+    audio.play();
+    playBtn.innerText = "⏸";
+  }else{
+    audio.pause();
+    playBtn.innerText = "▶";
+  }
+}
+
+function seek(x){
+  audio.currentTime += x;
+}
+
+audio.onloadedmetadata = function(){
+  tot.innerText = format(audio.duration);
+};
+
+audio.ontimeupdate = function(){
+
+  let c = audio.currentTime;
+  let d = audio.duration;
+
+  fill.style.width = (c/d*100) + "%";
+  now.innerText = format(c);
+
+  let index = -1;
+
+  for(let i=0;i<lyrics.length;i++){
+    if(c >= lyrics[i].t){
+      index = i;
+    }
+  }
+
+  if(index !== current){
+    current = index;
+
+    lines.forEach(line => line.className = "line");
+
+    if(lines[index]) lines[index].classList.add("active");
+    if(lines[index-1]) lines[index-1].classList.add("near1");
+    if(lines[index-2]) lines[index-2].classList.add("near2");
+
+    let move = Math.max(0, index-2) * lineHeight;
+    lyricsInner.style.transform = "translateY(-"+move+"px)";
+  }
+
+};
+
+document.getElementById("track").onclick = function(e){
+  let w = this.clientWidth;
+  let x = e.offsetX;
+  audio.currentTime = (x/w) * audio.duration;
+};
+</script>
+
+</body>
+</html>
